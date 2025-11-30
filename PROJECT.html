@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Conference Management System</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+  />
+
+  <style>
+    body {
+      background-color: #eeeeee;
+    }
+    .navbar {
+      background: #4688c7;
+    }
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+    }
+    .hero {
+      background: linear-gradient(to right, #003a77, #0073e6);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    footer {
+      background: #02396c;
+      color: #fff;
+      padding: 15px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* --- step / slide styles --- */
+    .step {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .step-hidden {
+      opacity: 0;
+      transform: translateX(40px);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+    }
+    .step-active {
+      opacity: 1;
+      transform: translateX(0);
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation (optional, jumps between steps) -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Conference System</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <!-- data-step = which step to open -->
+          <li class="nav-item">
+            <a class="nav-link step-link" href="#" data-step="0">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link step-link" href="#" data-step="1">Submission</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link step-link" href="#" data-step="2">Schedule</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link step-link" href="#" data-step="3">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Welcome to Academic Conference 2025</h1>
+    <p>Follow the steps to register, submit your paper and view the schedule.</p>
+    <a href="#steps" class="btn btn-light btn-lg mt-3">Start Now</a>
+  </section>
+
+  <!-- Multi-step container -->
+  <section class="container py-5" id="steps">
+    <div class="row justify-content-center">
+      <div class="col-md-8 position-relative">
+
+        <!-- USER LOGIN -->
+        <div class="card p-4 step step-active" data-step="0">
+          <h3 class="mb-3 text-center">User Login / Registration</h3>
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control" placeholder="Enter email" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Password" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-0">
+              Login / Register
+            </button>
+          </form>
+        </div>
+
+        <!-- PAPER SUBMISSION -->
+        <div class="card p-4 step step-hidden" data-step="1">
+          <h3 class="mb-3 text-center">Paper Submission</h3>
+          <form id="paperForm">
+            <div class="mb-3">
+              <label class="form-label">Paper Title</label>
+              <input type="text" class="form-control" placeholder="Enter title" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Upload File</label>
+              <input type="file" class="form-control" required />
+            </div>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-secondary prev-btn" data-prev="0" type="button">
+                &laquo; Back
+              </button>
+              <button type="submit" class="btn btn-success">
+                Submit Paper
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SCHEDULE -->
+        <div class="card p-4 step step-hidden" data-step="2">
+          <h3 class="mb-3 text-center">Conference Schedule</h3>
+          <p class="mb-3">Sample schedule for Academic Conference 2025:</p>
+
+          <div class="table-responsive mb-3">
+            <table class="table table-striped mb-0">
+              <thead>
+                <tr><th>Time</th><th>Session</th><th>Room</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>09:00 – 10:00</td><td>Inaugural & Keynote Talk</td><td>Main Hall</td></tr>
+                <tr><td>10:15 – 11:30</td><td>AI & ML Presentations</td><td>Room A</td></tr>
+                <tr><td>11:45 – 13:00</td><td>Networks Track</td><td>Room B</td></tr>
+                <tr><td>14:00 – 16:00</td><td>Poster Session</td><td>Exhibition Area</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-secondary prev-btn" data-prev="1" type="button">
+              &laquo; Back
+            </button>
+            <button class="btn btn-outline-primary next-btn" data-next="3" type="button">
+              Next &raquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="card p-4 step step-hidden" data-step="3">
+          <h3 class="mb-3 text-center">Contact Organizers</h3>
+          <p class="mb-3">Send your queries regarding registration, submissions or schedule.</p>
+
+          <form id="contactForm">
+            <div class="mb-3">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" placeholder="Enter your name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="Enter your email" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="3" placeholder="Your message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-3">Send Message</button>
+          </form>
+
+          <div class="d-flex justify-content-start">
+            <button class="btn btn-secondary prev-btn" data-prev="2" type="button">
+              &laquo; Back
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <small>© 2025 Academic Conference Management System</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS: Step Controls -->
+  <script>
+    const steps = document.querySelectorAll(".step");
+
+    function showStep(index) {
+      steps.forEach((step, i) => {
+        step.classList.toggle("step-active", i === index);
+        step.classList.toggle("step-hidden", i !== index);
+      });
+    }
+
+    // Auto-slide on form submit
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page reload
+      showStep(1);        // go to Paper Submission
+    });
+
+    document.getElementById("paperForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page reload
+      showStep(2);        // go to Schedule
+    });
+
+    // Contact form – you can keep it on last step
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Message sent! Thank you for contacting us.");
+      // you can also clear the form or do something else here
+    });
+
+    // Back buttons
+    document.querySelectorAll(".prev-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        showStep(parseInt(btn.dataset.prev));
+      });
+    });
+
+    // Next button (only on schedule card)
+    document.querySelectorAll(".next-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        showStep(parseInt(btn.dataset.next));
+      });
+    });
+
+    // Navbar links jump to a step directly
+    document.querySelectorAll(".step-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        showStep(parseInt(link.dataset.step));
+        document.getElementById("steps").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+
+</body>
+</html>
